@@ -1,0 +1,86 @@
+:root{
+  --bg: #f5f7fb;
+  --card: rgba(255,255,255,0.6);
+  --text: #0b1220;
+  --muted: #56616b;
+  --accent: linear-gradient(135deg,#7b61ff,#00d4ff);
+  --glass-blur: 8px;
+}
+[data-theme="dark"]{
+  --bg: #0b1220;
+  --card: rgba(255,255,255,0.03);
+  --text: #e6eef6;
+  --muted: #9fb3c8;
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--text);background:radial-gradient(circle at 10% 10%,#eaf6ff,transparent 15%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+.container{max-width:1000px;margin:0 auto;padding:1rem}
+.site-header{position:sticky;top:0;background:transparent;backdrop-filter:blur(6px);z-index:40;padding:.5rem 0}
+.nav-container{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-weight:700;color:var(--text);text-decoration:none}
+.main-nav{display:flex;align-items:center;gap:.6rem}
+.main-nav a{color:var(--text);text-decoration:none;padding:.5rem;border-radius:8px}
+.main-nav a:hover{background:rgba(0,0,0,0.04)}
+.btn{display:inline-block;padding:.6rem 1rem;background:var(--accent);color:white;border-radius:8px;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+.hero{padding:3rem 0;display:flex;justify-content:center}
+.card{padding:1.25rem;border-radius:14px}
+.glass{background:var(--card);box-shadow:0 6px 20px rgba(13,20,26,0.06);backdrop-filter:blur(var(--glass-blur))}
+.avatar{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 1rem}
+.lead{color:var(--muted);text-align:center}
+.cta-row{text-align:center;margin-top:1rem}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.feature{padding:1rem}
+.fade-in{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-content.fade-out{animation:fadeOut .35s ease both}
+@keyframes fadeOut{from{opacity:1}to{opacity:0;transform:translateY(6px)}}
+.site-footer{padding:1rem 0;text-align:center;color:var(--muted)}
+
+/* Layout: resume & biodata specifics */
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.skills{list-style:disc;margin:0;padding-left:1.25rem}
+.edu-table{width:100%;border-collapse:collapse}
+.edu-table th,.edu-table td{padding:.5rem;border-bottom:1px solid rgba(0,0,0,0.06)}
+.muted{color:var(--muted)}
+
+/* New education list styling (clean, responsive) */
+.education-list{display:flex;flex-direction:column;gap:0.75rem}
+.edu-item{display:flex;align-items:center;justify-content:space-between;padding:.75rem;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+.edu-left{max-width:78%}
+.edu-degree{margin:0;font-size:1rem}
+.edu-instit{margin:.25rem 0 0;color:var(--muted)}
+.edu-right{flex:0 0 auto;text-align:right}
+.edu-year{background:rgba(0,0,0,0.04);padding:.25rem .5rem;border-radius:6px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:700px){
+  .edu-item{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .edu-right{text-align:left}
+}
+
+/* Bio-data styling */
+.bio-card{max-width:720px;margin:1.25rem auto;padding:1.5rem}
+.bio-list{display:grid;grid-template-columns:160px 1fr;gap:.5rem .75rem;margin:0;padding:0}
+.bio-list dt{font-weight:700;color:var(--muted);}
+.bio-list dd{margin:0;color:var(--text)}
+@media (max-width:600px){
+  .bio-list{grid-template-columns:1fr}
+  .bio-list dt{margin-top:.5rem}
+}
+
+/* Responsive */
+@media (max-width:700px){
+  .stack-grid{grid-template-columns:1fr}
+  .main-nav{position:fixed;right:12px;top:64px;flex-direction:column;background:transparent;padding:.5rem;border-radius:10px;display:none}
+  .main-nav.open{display:flex}
+  .hamburger{display:inline-block}
+}
+@media (min-width:701px){
+  .hamburger{display:none}
+}
+
+.hamburger{width:46px;height:36px;border-radius:8px;background:transparent;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;gap:4px}
+.hamburger span{display:block;width:18px;height:2px;background:var(--text)}
+
+.theme-toggle{background:transparent;border:none;padding:.4rem;border-radius:8px}
